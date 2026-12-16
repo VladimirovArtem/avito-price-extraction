@@ -5,14 +5,12 @@ import unittest
 import numpy as np
 
 from price_extraction.ensemble import combine
-from price_extraction.prices import Chat, candidates
+from price_extraction.prices import candidates
+from tests import make_chat
 
 
 def predict(messages, probabilities, *, vertical="Goods", extended_rules=True):
-    # Знак «+» помечает ответ продавца.
-    chat = Chat(
-        "0007", vertical, [{"text": m.removeprefix("+"), "side": m.startswith("+")} for m in messages], None
-    )
+    chat = make_chat(*messages, category=vertical)
     scores = np.array(probabilities, dtype=float)
     return combine(
         [chat], [candidates(chat)], scores, scores, np.stack([scores] * 3), refine=True,
@@ -27,7 +25,7 @@ class EvidenceTests(unittest.TestCase):
 
     def test_discount_repeated(self):
         self.assertEqual(
-            predict(["Возможна скидка в 3000 руб?", "+Обдумайте моё условие", "Уступите 3к?"], [0.7, 0.85]), "NONE"
+            predict(["Возможна скидка в 3000 руб?", ">Обдумайте моё условие", "Уступите 3к?"], [0.7, 0.85]), "NONE"
         )
         self.assertEqual(predict(["Уступите за 3к?"], [0.85]), "3к")
 
@@ -41,27 +39,27 @@ class EvidenceTests(unittest.TestCase):
         )
 
     def test_offer_separated_by_attachments(self):
-        m = ["+А какая ваша цена?", "<PHOTO>", "<PHOTO>", "Документы на прицеп готовы", "73Т/Р"]
+        m = [">А какая ваша цена?", "<PHOTO>", "<PHOTO>", "Документы на прицеп готовы", "73Т/Р"]
         self.assertEqual(predict(m, [0.041], vertical="Services"), "73Т/Р")
         self.assertEqual(predict(m, [0.041], vertical="Services", extended_rules=False), "NONE")
 
     def test_refused_offer(self):
-        m = ["Интересует видеокарта 8100₽", "+За такую цену нет, к сожалению"]
+        m = ["Интересует видеокарта 8100₽", ">За такую цену нет, к сожалению"]
         self.assertEqual(predict(m, [0.02], vertical="Services"), "8100₽")
 
     def test_competing_prices(self):
-        m = ["За 5600?", "4900?", "+Только 5600"]
+        m = ["За 5600?", "4900?", ">Только 5600"]
         self.assertEqual(predict(m, [0.54, 0.89]), "5600")
-        self.assertEqual(predict(["Заберу за 2500", "+Маловато", "А 2800?"], [0.92, 0.30]), "2800")
+        self.assertEqual(predict(["Заберу за 2500", ">Маловато", "А 2800?"], [0.92, 0.30]), "2800")
 
     def test_budget_ceiling(self):
         self.assertEqual(predict(["У нас 180 это потолок"], [0.08], vertical="Transport"), "180")
 
     def test_larger_seller_amount_does_not_replace_bid(self):
-        self.assertEqual(predict(["За 3700 заберу", "+4000", "Слишком дорого для поездки"], [0.96]), "3700")
+        self.assertEqual(predict(["За 3700 заберу", ">4000", "Слишком дорого для поездки"], [0.96]), "3700")
 
     def test_no_candidates(self):
-        self.assertEqual(predict(["Какой торг по этому лоту?", "+За 15 тысяч", "Спасибо"], []), "NONE")
+        self.assertEqual(predict(["Какой торг по этому лоту?", ">За 15 тысяч", "Спасибо"], []), "NONE")
 
 
 if __name__ == "__main__":

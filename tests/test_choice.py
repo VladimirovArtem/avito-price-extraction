@@ -7,12 +7,12 @@ import torch
 
 from price_extraction.choice import choice_loss, make_batch
 from price_extraction.postprocess import improve
-from price_extraction.prices import Chat, candidates
+from price_extraction.prices import candidates
+from tests import make_chat
 
 
 def apply(*lines, base="NONE", proposed="NONE", vertical="Goods"):
-    messages = [{"side": t.startswith(">"), "text": t.removeprefix(">")} for t in lines]
-    c = Chat("007", vertical, messages, None)
+    c = make_chat(*lines, category=vertical)
     return improve(c, candidates(c), base, proposed)
 
 

@@ -3,14 +3,12 @@
 import unittest
 
 from price_extraction.confirmation import check
-from price_extraction.prices import Chat, candidates
+from price_extraction.prices import candidates
+from tests import make_chat
 
 
 def predict(*lines, old="NONE", category="Goods"):
-    # Реплики продавца помечены символом >.
-    chat = Chat(
-        "0007", category, [{"side": x.startswith(">"), "text": x.removeprefix(">")} for x in lines], None
-    )
+    chat = make_chat(*lines, category=category)
     return check(chat, candidates(chat), old)[0]
 
 

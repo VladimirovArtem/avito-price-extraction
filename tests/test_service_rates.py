@@ -3,12 +3,11 @@
 import unittest
 
 from price_extraction.rates import with_rate
-from price_extraction.prices import Chat
+from tests import make_chat
 
 
 def revise(*lines, base="NONE", category="Services"):
-    messages = [{"side": t.startswith(">"), "text": t.removeprefix(">")} for t in lines]
-    return with_rate(Chat("007", category, messages, None), base)
+    return with_rate(make_chat(*lines, category=category), base)
 
 
 class ServiceRateTests(unittest.TestCase):

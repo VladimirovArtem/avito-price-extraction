@@ -3,12 +3,12 @@
 import unittest
 
 from price_extraction.negotiation import reconsider
-from price_extraction.prices import Chat, candidates
+from price_extraction.prices import candidates
+from tests import make_chat
 
 
 def predict(*lines, old="NONE", category="Goods"):
-    messages = [{"side": x.startswith(">"), "text": x.removeprefix(">")} for x in lines]
-    chat = Chat("007", category, messages, None)
+    chat = make_chat(*lines, category=category)
     return reconsider(chat, candidates(chat), old)[0]
 
 
