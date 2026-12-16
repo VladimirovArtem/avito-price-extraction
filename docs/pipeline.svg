@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="136" viewBox="0 0 820 136" role="img" aria-labelledby="title description">
+  <title id="title">Как выбирается цена покупателя</title>
+  <desc id="description">CatBoost и DistilRuBERT оценивают 11к и 12,5к. Ансамбль и правила выбирают 12,5к.</desc>
+  <style>
+    text { font: 600 17px Arial, sans-serif; text-anchor: middle; fill: #24292f }
+    .value { font: 16px monospace; fill: #41526b }
+    .input { fill: #edf5ff; stroke: #9ac5f8 }
+    .model { fill: #f5f2ff; stroke: #c8b9f4 }
+    .merge { fill: #f6f8fa; stroke: #c4cdd7 }
+    .output { fill: #e2f8ee; stroke: #7bcaa6 }
+    .price { font: bold 21px monospace; fill: #08754b }
+    .arrows { fill: none; stroke: #8190a4; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #ebeff6 }
+      .value { fill: #bbdafe }
+      .input { fill: #122a46; stroke: #3267a2 }
+      .model { fill: #292240; stroke: #7256ac }
+      .merge { fill: #1c232d; stroke: #475569 }
+      .output { fill: #0e3128; stroke: #278561 }
+      .price { fill: #79e7b5 }
+    }
+  </style>
+  <g class="arrows">
+    <path d="M164 68H190V33H215m-6-5 6 5-6 5M190 68V103H215m-6-5 6 5-6 5"/>
+    <path d="M418 33H445V103H418M445 68H471m-6-5 6 5-6 5"/>
+    <path d="M636 68H687m-6-5 6 5-6 5"/>
+  </g>
+  <rect class="input" x="1" y="29" width="163" height="78" rx="10"/>
+  <text x="82" y="61">Покупатель</text>
+  <text class="value" x="82" y="87">11к · 12,5к</text>
+  <rect class="model" x="220" y="8" width="198" height="50" rx="10"/>
+  <text x="319" y="39">TF-IDF + CatBoost</text>
+  <rect class="model" x="220" y="78" width="198" height="50" rx="10"/>
+  <text x="319" y="109">DistilRuBERT</text>
+  <rect class="merge" x="476" y="29" width="160" height="78" rx="10"/>
+  <text x="556" y="61">Ансамбль</text>
+  <text x="556" y="85">и правила</text>
+  <rect class="output" x="692" y="29" width="127" height="78" rx="10"/>
+  <text x="755" y="59">Ответ</text>
+  <text class="price" x="755" y="87">12,5к</text>
+</svg>
